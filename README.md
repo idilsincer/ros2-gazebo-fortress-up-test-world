@@ -13,3 +13,4 @@ ros2 launch up_week3 week3.launch.py maze:=a lighting:=normal
 - [Kurulum, konular, TF, sensörler ve labirent planları](src/up_week3/README.md)
 - [Hafta 3 raporu ve benchmark sonuçları](src/up_week3/docs/Hafta_3_Raporu.pdf)
 - [Ekran görüntüleri ve kesintisiz Gazebo koşuları](src/up_week3/docs/README.md)
+- [Video](https://youtu.be/P82qQuqX1PI)
