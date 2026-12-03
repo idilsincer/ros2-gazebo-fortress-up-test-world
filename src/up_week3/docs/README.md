@@ -84,27 +84,3 @@ src/up_week3/src/up_week3/tools/run_benchmark.sh
 python3 src/up_week3/src/up_week3/tools/summarize_runs.py ~/up_week3_runs
 ```
 
-Çıktıları README/REPORT içindeki sonuç tablosuna işleyin.
-
-## 9. Kesintisiz koşu kaydı ve demo
-
-- [Labirent A, normal ışık, uçtan uca kayıt](demo_a.mp4)
-- [Labirent B, loş ışık, uçtan uca kayıt](demo_kosu.mp4)
-
-Kamera, doluluk haritası ve iz kayıtları simülasyon saati sıfırdan başlar
-ve yaklaşık 2× hızlandırılmıştır. Aday anlatımını içeren 6–10 dakikalık
-teslim videosu bu kayıtlarla ve aşağıdaki akışla hazırlanabilir.
-
-1. Labirent ve araç modeli tanıtımı; fizik seçimi ve alternatifler (1 dk).
-2. Sensör seti ve gürültü/bias değerleri (1 dk).
-3. EKF durum vektörü, ölçüm eşlemesi; ham odometri vs füzyon grafiği (1.5 dk).
-4. Keşif algoritması ve zayıf noktaları (1.5 dk).
-5. Görsel takip, renk doğrulama ve kontrolcü (1 dk).
-6. Uçtan uca kesintisiz koşu (hızlandırılmış, 2 dk).
-7. Ölçüm tablosu, hedef değerler, ulaşılamayanların nedenleri (1 dk).
-
-## 10. Değerlendirme görüşmesi provası
-
-- Labirentte bir duvarı/hedefi taşıyıp kod değişikliği olmadan çalıştırın.
-- `safety_distance`, `k_yaw` veya `noise_std_vx` gibi bir değeri canlı değiştirin.
-- `ros2 param set` geçersiz değerlerin reddedildiğini gösterin.
