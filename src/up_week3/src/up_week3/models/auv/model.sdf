@@ -1,0 +1,247 @@
+<sdf version="1.9">
+  <model name="auv">
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <pose>0 0 0.8 0 0 0</pose>
+    <link name="base_link">
+      <inertial>
+        <mass>25.0</mass>
+        <inertia>
+          <ixx>0.51</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.30</iyy>
+          <iyz>0</iyz>
+          <izz>1.30</izz>
+        </inertia>
+      </inertial>
+      <collision name="capsule_collision">
+        <pose>0.012 0 0.025 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.85 0.424 0.48</size>
+          </box>
+        </geometry>
+      </collision>
+      <sensor name="camera" type="camera">
+        <pose>0.438 0 0 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <topic>/camera/image_raw</topic>
+        <visualize>false</visualize>
+        <camera>
+          <horizontal_fov>1.2217</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>30.0</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.008</stddev>
+          </noise>
+        </camera>
+      </sensor>
+      <sensor name="imu" type="imu">
+        <pose>0 0 0 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <topic>/sensors/imu</topic>
+        <imu>
+          <orientation_reference_frame>
+            <localization>CUSTOM</localization>
+            <custom_rpy parent_frame="world">0 0 0</custom_rpy>
+          </orientation_reference_frame>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0015</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.0015</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0025</mean>
+                <stddev>0.0020</stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.02</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.02</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.02</stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name="lidar" type="gpu_lidar">
+        <pose>0 0 0.265 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <topic>/sensors/scan</topic>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.16</min>
+            <max>15.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.012</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+      <sensor name="contact" type="contact">
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <contact>
+          <collision>capsule_collision</collision>
+          <topic>/sensors/contact</topic>
+        </contact>
+      </sensor>
+      <visual name="pressure_hull">
+        <pose>0 0 0 0 1.57079632679 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.21</radius>
+            <length>0.40</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.95 0.72 0.05 1</ambient>
+          <diffuse>0.95 0.72 0.05 1</diffuse>
+        </material>
+      </visual>
+      <visual name="nose">
+        <pose>0.2 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.21</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.95 0.72 0.05 1</ambient>
+          <diffuse>0.95 0.72 0.05 1</diffuse>
+        </material>
+      </visual>
+      <visual name="stern">
+        <pose>-0.2 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.21</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.95 0.72 0.05 1</ambient>
+          <diffuse>0.95 0.72 0.05 1</diffuse>
+        </material>
+      </visual>
+      <visual name="camera_housing">
+        <pose>0.373 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.11 0.16 0.13</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.10 0.14 0.17 1</ambient>
+          <diffuse>0.10 0.14 0.17 1</diffuse>
+        </material>
+      </visual>
+      <visual name="camera_lens">
+        <pose>0.43 0 0 0 1.57079632679 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.047</radius>
+            <length>0.012</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.04 0.34 0.42 1</ambient>
+          <diffuse>0.04 0.34 0.42 1</diffuse>
+        </material>
+      </visual>
+      <visual name="lidar_housing">
+        <pose>0 0 0.218 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.077</radius>
+            <length>0.09</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.10 0.14 0.17 1</ambient>
+          <diffuse>0.10 0.14 0.17 1</diffuse>
+        </material>
+      </visual>
+      <visual name="forward_band">
+        <pose>0.15 0 0 0 1.57079632679 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.212</radius>
+            <length>0.027</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.10 0.14 0.17 1</ambient>
+          <diffuse>0.10 0.14 0.17 1</diffuse>
+        </material>
+      </visual>
+      <visual name="aft_band">
+        <pose>-0.15 0 0 0 1.57079632679 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.212</radius>
+            <length>0.027</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.10 0.14 0.17 1</ambient>
+          <diffuse>0.10 0.14 0.17 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <plugin filename="ignition-gazebo-velocity-control-system" name="ignition::gazebo::systems::VelocityControl" />
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_topic>/evaluation/ground_truth</odom_topic>
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

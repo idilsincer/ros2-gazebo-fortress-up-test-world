@@ -1,0 +1,31 @@
+header:
+  stamp:
+    sec: 4
+    nanosec: 330000000
+  frame_id: ''
+contacts:
+- collision1:
+    id: 17
+    name: auv::base_link::capsule_collision
+    type: 0
+  collision2:
+    id: 6
+    name: verification_wall::wall::collision
+    type: 0
+  positions:
+  - x: 1.2999999999999998
+    y: 0.212
+    z: 1.065
+  - x: 1.2999999999999998
+    y: 0.212
+    z: 0.5850000000000001
+  - x: 1.2999999999999998
+    y: -0.212
+    z: 0.5850000000000001
+  - x: 1.2999999999999998
+    y: -0.212
+    z: 1.065
+  normals: []
+  depths: []
+  wrenches: []
+---

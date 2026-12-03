@@ -1,0 +1,38 @@
+# Exploration, visual servoing and safety parameters for maze_explorer.
+# Controller parameters are validated; invalid values
+# are rejected by a parameter callback.  Gains can be changed live with
+# `ros2 param set /maze_explorer <name> <value>`.
+maze_explorer:
+  ros__parameters:
+    # --- actuator limits -------------------------------------------------
+    max_linear_speed: 0.60        # m/s
+    max_angular_speed: 1.20       # rad/s
+    max_lateral_speed: 0.25       # m/s (visual servo strafing, < max_linear)
+    acceleration_limit: 1.0       # m/s^2 (command slew rate)
+    # --- exploration -----------------------------------------------------
+    map_resolution: 0.10          # m / cell
+    map_size: 40.0                # m, square local map centred on start
+    robot_radius: 0.50            # m, collision radius used by the planner
+    safety_distance: 0.10         # m, minimum allowed wall clearance
+    inflation_radius: 0.50        # m, obstacle inflation in the planner
+    frontier_min_cells: 3         # frontier clusters smaller than this ignored
+    replan_period: 1.0            # s
+    waypoint_tolerance: 0.30      # m
+    k_heading: 1.80               # heading P-gain for path following
+    # --- visual servo ----------------------------------------------------
+    target_offset_tolerance: 0.08 # |normalised horizontal offset| <= 0.10
+    target_distance: 1.00         # m camera -> target surface
+    target_distance_tolerance: 0.25
+    target_hold_time: 5.0         # s continuous satisfaction to finish
+    target_width: 1.20           # m physical width of the red panel
+    target_lost_timeout: 5.0      # s without verified detection -> explore
+    k_yaw: 0.45                   # visual-servo yaw gain
+    k_lateral: 0.15               # visual-servo lateral gain
+    k_distance: 0.35              # visual-servo forward gain
+    # --- target colour verification -------------------------------------
+    hsv_max_hue: 2                # pure-red verification band
+    hsv_min_saturation: 80
+    hsv_min_value: 45
+    min_verified_area: 120.0      # px^2
+    # --- mission ---------------------------------------------------------
+    mission_timeout: 600.0        # s of simulation time

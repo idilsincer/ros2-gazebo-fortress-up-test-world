@@ -1,0 +1,27 @@
+# EKF parameters for up_week3/state_estimator.
+# All values are loaded as ROS 2 parameters; the node reads them once at
+# start-up and they can be changed with `ros2 param set` at runtime.
+state_estimator:
+  ros__parameters:
+    publish_rate: 30.0
+    # A sensor is declared silent after this many seconds (assignment: > 2 s).
+    sensor_timeout: 2.0
+    odom_frame: odom
+    base_frame: base_link
+    # Initial state (must match the spawn pose / odom_source).
+    initial_x: 0.0
+    initial_y: 0.0
+    initial_yaw: 0.0
+    # Process noise (diagonal of Q): position, linear velocity, yaw,
+    # yaw rate.  Units: m^2/s, (m/s)^2/s, rad^2/s, (rad/s)^2/s.
+    q_position: 0.0025
+    q_linear_velocity: 0.0400
+    q_yaw: 0.0010
+    q_yaw_rate: 0.0200
+    # Measurement noise (diagonal of R).
+    r_imu_yaw: 0.0025
+    r_imu_yaw_rate: 0.0100
+    r_dvl_vx: 0.0100
+    r_dvl_vy: 0.0100
+    # Initial covariance diagonal (x, y, yaw, vx, vy, yaw rate).
+    initial_covariance: [0.01, 0.01, 0.01, 0.25, 0.25, 0.10]

@@ -1,0 +1,36 @@
+{
+  "run_name": "mazea_dim_x-7.4_y-0.3",
+  "maze": "a",
+  "lighting": "dim",
+  "start_pose": [
+    -7.4,
+    -0.3,
+    0.0
+  ],
+  "mission_success": true,
+  "completion_time_s": 153.91000000000003,
+  "collisions": 0,
+  "travelled_path_m": 63.97590597471208,
+  "rmse_position_filtered_m": 0.10613687985896726,
+  "rmse_position_raw_m": 5.0212576989027315,
+  "fusion_better_than_raw": true,
+  "max_filtered_error_m": 0.21114382730013853,
+  "final": {
+    "true_x": -2.1856966621762397,
+    "true_y": 3.0724458842374514,
+    "true_yaw": 1.4539942842426197,
+    "position_error": 0.05018307986823431,
+    "yaw_error": 0.0006769161280517633,
+    "raw_position_error": 5.221101987031105,
+    "raw_yaw_error": 1.8083914617216605
+  },
+  "final_position_error_limit_m": 1.9192771792413623,
+  "final_error_within_3pct": true,
+  "dvl_dropout": null,
+  "target": {
+    "target_distance": 1.1525384756034005,
+    "target_lateral_m": -0.1346536135121311,
+    "target_centre_error_normalized": 0.000709957733257404,
+    "goal_pose_ok": true
+  }
+}

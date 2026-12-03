@@ -1,0 +1,21 @@
+# Parameters of odom_source (DVL-like velocity source and raw odometry).
+# The velocity source integrates the actuator command, then corrupts it with
+# Gaussian noise, a scale error and a constant yaw-rate bias.
+odom_source:
+  ros__parameters:
+    publish_rate: 30.0
+    # Spawn pose is overwritten by launch arguments.
+    start_x: 0.0
+    start_y: 0.0
+    start_yaw: 0.0
+    # Gaussian noise
+    noise_std_vx: 0.025
+    noise_std_vy: 0.020
+    noise_std_wz: 0.010
+    # Systematic errors (bias)
+    velocity_scale_bias: 1.015
+    yaw_rate_bias: 0.012
+    # `ros2 param set /odom_source simulate_dropout true` silences the DVL
+    # for this many seconds (used by the sensor-dropout test).
+    dropout_duration: 5.0
+    simulate_dropout: false

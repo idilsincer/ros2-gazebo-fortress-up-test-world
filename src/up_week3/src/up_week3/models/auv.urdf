@@ -1,0 +1,109 @@
+<robot name="auv">
+  <link name="base_link">
+    <visual name="pressure_hull">
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.21" length="0.40" />
+      </geometry>
+      <material name="pressure_hull_finish">
+        <color rgba="0.95 0.72 0.05 1" />
+      </material>
+    </visual>
+    <visual name="nose">
+      <origin xyz="0.2 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.21" />
+      </geometry>
+      <material name="nose_finish">
+        <color rgba="0.95 0.72 0.05 1" />
+      </material>
+    </visual>
+    <visual name="stern">
+      <origin xyz="-0.2 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.21" />
+      </geometry>
+      <material name="stern_finish">
+        <color rgba="0.95 0.72 0.05 1" />
+      </material>
+    </visual>
+    <visual name="camera_housing">
+      <origin xyz="0.373 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.16 0.13" />
+      </geometry>
+      <material name="camera_housing_finish">
+        <color rgba="0.10 0.14 0.17 1" />
+      </material>
+    </visual>
+    <visual name="camera_lens">
+      <origin xyz="0.43 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.047" length="0.012" />
+      </geometry>
+      <material name="camera_lens_finish">
+        <color rgba="0.04 0.34 0.42 1" />
+      </material>
+    </visual>
+    <visual name="lidar_housing">
+      <origin xyz="0 0 0.218" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.077" length="0.09" />
+      </geometry>
+      <material name="lidar_housing_finish">
+        <color rgba="0.10 0.14 0.17 1" />
+      </material>
+    </visual>
+    <visual name="forward_band">
+      <origin xyz="0.15 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.212" length="0.027" />
+      </geometry>
+      <material name="forward_band_finish">
+        <color rgba="0.10 0.14 0.17 1" />
+      </material>
+    </visual>
+    <visual name="aft_band">
+      <origin xyz="-0.15 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.212" length="0.027" />
+      </geometry>
+      <material name="aft_band_finish">
+        <color rgba="0.10 0.14 0.17 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="camera_link" />
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="camera_link" />
+    <origin xyz="0.438 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="lidar_link" />
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_link" />
+    <origin xyz="0 0 0.265" rpy="0 0 0" />
+  </joint>
+  <link name="auv/base_link/lidar"/>
+  <joint name="lidar_message_frame" type="fixed">
+    <parent link="lidar_link"/>
+    <child link="auv/base_link/lidar"/>
+  </joint>
+  <link name="auv/base_link/camera"/>
+  <joint name="camera_message_frame" type="fixed">
+    <parent link="camera_link"/>
+    <child link="auv/base_link/camera"/>
+  </joint>
+  <link name="auv/base_link/imu"/>
+  <joint name="imu_message_frame" type="fixed">
+    <parent link="imu_link"/>
+    <child link="auv/base_link/imu"/>
+  </joint>
+</robot>
